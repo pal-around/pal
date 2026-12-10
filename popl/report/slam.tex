@@ -1,0 +1,40 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.45\textwidth,
+    height=130pt,
+    xmode=log,
+    ymode=log,
+    xmin=1, xmax=8e3,
+    xtick={1,1e1,1e2,1e3},
+    ylabel={time (s)},
+    xlabel={\# readings},
+    tick label style={font=\footnotesize},
+    legend style={
+        font=\footnotesize,
+        draw=none, fill=none,
+        at={(0.5, 1.03)},
+        anchor=south,
+    },
+    legend columns=-1,
+]
+    \addplot[dice-perf, mark=*, mark size=1pt, forget plot]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-slam-dice.csv}};
+    \addplot[pal-perf1, mark=o, forget plot]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-slam-xla.csv}};
+    \addplot[pal-gpu, mark=+, forget plot]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-slam-xla-gpu.csv}};
+    \addlegendimage{dice-perf, mark=*, mark size=1pt}
+    \addlegendimage{pal-perf1, mark=o}
+    \addlegendimage{pal-gpu, mark=+}
+    \addlegendentry{Dice}
+    \addlegendentry{\PLang/XLA, CPU}
+    \addlegendentry{\PLang/XLA, GPU}
+\end{axis}
+\end{tikzpicture}
+\caption{Time on \textsf{slam}, against the number of readings.}
+\end{figure}

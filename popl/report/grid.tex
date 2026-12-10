@@ -1,0 +1,136 @@
+\begin{figure}
+\centering
+
+\newlength{\pgfplotwidth}
+\setlength{\pgfplotwidth}{90pt}
+\newlength{\pgfplotheight}
+\setlength{\pgfplotheight}{75pt}
+
+\newcommand\MkSubfigLabel[1]{\sffamily\fontsize{7}{7}\selectfont(#1)}
+
+\begin{tikzpicture}
+
+\begin{groupplot}[
+    group style={
+        group size=4 by 1,
+        horizontal sep=36pt,
+    },
+    ymode=log,
+    y tick label style={rotate=90},
+    xlabel={\# nodes},
+    height=\pgfplotheight,
+    width=\pgfplotwidth,
+    legend style={legend columns=1,},
+    label style={font=\fontsize{7}{7}\selectfont},
+    tick label style={font=\fontsize{5}{5}\selectfont},
+]
+\nextgroupplot[
+    align=center,
+    title={\MkSubfigLabel{a} link failure},
+    ylabel={time (s)},
+    ymax=6000,
+    legend to name=A,
+]
+    \addplot[dice-perf, mark=none, forget plot]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-link-dice.csv}};
+    \addplot[pyro-perf, mark=none, forget plot]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-link-pyro.csv}};
+    \addplot[pal-perf1, mark=none, forget plot]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-link-xla.csv}};
+    \addplot[pal-perf1, dashed, mark=none, forget plot]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-link-xla.csv}};
+    \addplot[pal-perf, mark=none, forget plot]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-link-numpy.csv}};
+    \addlegendimage{dice-perf, mark=none}
+    \addlegendimage{pyro-perf, mark=none}
+    \addlegendimage{pal-perf1, mark=none}
+    \addlegendimage{pal-perf1, dashed, mark=none}
+    \addlegendimage{pal-perf, mark=none}
+    \addlegendimage{prob-tensor, mark=none}
+    \addlegendimage{prob-tensor, dashed, mark=none}
+    \addlegendentry{Dice}
+    \addlegendentry{Pyro}
+    \addlegendentry{\PLang/XLA}
+    \addlegendentry{\PLang/XLA, no marg.}
+    \addlegendentry{\PLang/NumPy}
+    \addlegendentry{$N$-joint}
+    \addlegendentry{$N$-joint, no marg.}
+\nextgroupplot[
+    align=center,
+    title={\MkSubfigLabel{b} router failure},
+    ylabel={time (s)},
+    ymax=6000,
+]
+    \addplot[dice-perf, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-router-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-router-xla.csv}};
+    \addplot[pal-perf1, dashed, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-router-xla.csv}};
+    \addplot[pal-perf, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-router-numpy.csv}};
+    \addplot[pyro-perf, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=time, col sep=comma]
+        {\detokenize{data/grid-router-pyro.csv}};
+\nextgroupplot[
+    align=center,
+    title={\MkSubfigLabel{c} link failure},
+    ylabel={peak mem.\ (MB)},
+    ymax=100000,
+    ymin=0.0001,
+]
+    \addplot[prob-tensor, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-link-njoint.csv}};
+    \addplot[prob-tensor, dashed, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-link-njoint.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-link-xla-mem.csv}};
+    \addplot[pal-perf1, dashed, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-link-xla-mem.csv}};
+\nextgroupplot[
+    align=center,
+    title={\MkSubfigLabel{d} router failure},
+    ylabel={peak mem.\ (MB)},
+    ymax=100000,
+    ymin=0.0001,
+]
+    \addplot[prob-tensor, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-router-njoint.csv}};
+    \addplot[prob-tensor, dashed, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-router-njoint.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=marg, col sep=comma]
+        {\detokenize{data/grid-router-xla-mem.csv}};
+    \addplot[pal-perf1, dashed, mark=none]
+        table [x expr=\thisrow{length}*\thisrow{length}, y=nomarg, col sep=comma]
+        {\detokenize{data/grid-router-xla-mem.csv}};
+
+\end{groupplot}
+
+\node[right=0pt,inner sep=0pt] at (current bounding box.east) {\pgfplotslegendfromname{A}};
+
+
+\end{tikzpicture}
+
+\caption{Scaling of Dice, Pyro, and \PLang on network-reliability inference problems.
+\PLang/XLA runs \GridXLA.
+Time limit: \GridLimit.}
+\end{figure}
+
+\let\pgfplotwidth\relax
+\let\pgfplotheight\relax

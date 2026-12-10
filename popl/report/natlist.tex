@@ -1,0 +1,53 @@
+\begin{figure}
+\centering
+\begin{minipage}{0.30\linewidth}
+\centering
+
+\newlength{\pgfplotwidth}
+\setlength{\pgfplotwidth}{1.17\linewidth}
+\newlength{\pgfplotheight}
+\setlength{\pgfplotheight}{88pt}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=\pgfplotwidth,
+    height=\pgfplotheight,
+    xmode=log,
+    ymode=log,
+    ymin=0.2,
+    ymax=200,
+    xlabel={time (s)},
+    ylabel={KL divergence},
+    y tick label style={rotate=90},
+    label style={font=\fontsize{7}{7}\selectfont},
+    tick label style={font=\fontsize{5}{5}\selectfont},
+    legend style={at={(0.02,0.02)},anchor=south west,font=\scriptsize,fill=none,draw=none,inner sep=1pt,row sep=-2pt},
+]
+
+    \addplot[dice-perf, mark=none, forget plot]
+        table [x=time, y=loss, col sep=comma]
+        {\detokenize{data/natlist-dice.csv}};
+
+    \addplot[pyro-perf, mark=none, forget plot]
+        table [x=time, y=loss, col sep=comma]
+        {\detokenize{data/natlist-pyro.csv}};
+
+    \addplot[pal-perf1, mark=none, forget plot]
+        table [x=time, y=loss, col sep=comma]
+        {\detokenize{data/natlist-pal.csv}};
+
+    \addlegendimage{dice-perf, mark=none}
+    \addlegendimage{pyro-perf, mark=none}
+    \addlegendimage{pal-perf1, mark=none}
+    \addlegendentry{Loaded Dice}
+    \addlegendentry{Pyro}
+    \addlegendentry{\PLang/XLA}
+
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Tuning a random list generator: KL divergence over time.}
+\end{figure}
+
+\let\pgfplotwidth\relax
+\let\pgfplotheight\relax

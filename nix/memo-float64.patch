@@ -1,0 +1,11 @@
+--- a/memo/core.py
++++ b/memo/core.py
+@@ -1196,7 +1196,7 @@
+     id_ll = ctxt.sym(f"{id_names_concat}_ll")
+     idx_tup = str(tuple(idx_list))
+     shape_tup = ', '.join([f"{ctxt.frame.choices[who, id].tag}.shape" for id, dom in choices])
+-    ctxt.emit(f"{id_ll} = jnp.ones(jnp.broadcast_shapes({shape_tup}), dtype=jnp.float32) * {wpp_val.tag}")
++    ctxt.emit(f"{id_ll} = jnp.ones(jnp.broadcast_shapes({shape_tup})) * {wpp_val.tag}")
+ 
+     if softmax:
+         ctxt.emit(f"{id_ll} = jnp.exp({id_ll} - maxx({id_ll}, {idx_tup}))")

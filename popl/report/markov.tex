@@ -1,0 +1,318 @@
+\begin{figure}
+\centering
+
+\newlength{\pgfplotwidth}
+\setlength{\pgfplotwidth}{82pt}
+\newlength{\pgfplotheight}
+\setlength{\pgfplotheight}{78pt}
+\newlength{\pgfplotheightsmall}
+\setlength{\pgfplotheightsmall}{65pt}
+\begin{tikzpicture}[xshift=-5ex]
+% An axis without data loses the coordinates named in it; these stand in for them.
+\coordinate (upper-mid) at (0,0);
+\coordinate (lower-mid) at (0,0);
+\coordinate (mem-mid) at (0,0);
+
+\begin{groupplot}[
+    tick label style={font=\fontsize{5}{5}\selectfont\color{black}},
+    x tick scale label style={
+        at={(1,0)},xshift=0pt,yshift=-4.24pt,anchor=west,inner sep=0pt,
+        font=\fontsize{5}{5}\selectfont,
+    },
+    x label style={font=\fontsize{6.5}{8}\selectfont,},
+    group style={
+        group size=6 by 3,
+        horizontal sep=18pt,
+        vertical sep=14pt,
+    },
+    height=\pgfplotheight,
+    width=\pgfplotwidth,
+    legend style={
+        legend columns=1,
+        cells={align=left},
+    },
+    title style={
+        yshift=-1ex,
+        text depth=0.25ex,
+    },
+    xmode=log,
+    ymode=log,
+    x cipher/.style={xmin=1, xmax=1e5, xtick={1e1,1e3,1e5}, minor xtick={1,1e2,1e4}},
+    x diamond/.style={xmin=1, xmax=2e5, xtick={1e1,1e3,1e5}, minor xtick={1,1e2,1e4}},
+    x ladder/.style={xmin=1, xmax=3e4, xtick={1,1e2,1e4}, minor xtick={1e1,1e3}},
+    x scaling/.style={xmin=1, xmax=5e4, xtick={1,1e2,1e4}, minor xtick={1e1,1e3}},
+    x casino/.style={xmin=1, xmax=1e5, xtick={1e1,1e3,1e5}, minor xtick={1,1e2,1e4}},
+    x slam/.style={xmin=1, xmax=8e3, xtick={1,1e2}, minor xtick={1e1,1e3}},
+    time ticks/.style={ytick={1e-2,1,1e2}, minor ytick={1e-3,1e-1,1e1,1e3}},
+    mem ticks/.style={ymin=1e-1, ymax=1e4, ytick={1,1e3}, minor ytick={1e-1,1e1,1e2,1e4}},
+]
+\nextgroupplot[
+    x cipher, time ticks,
+    title={\textsf{cipher}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-caesar-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-caesar-xla.csv}};
+    \addplot[pyro-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-caesar-pyro.csv}};
+
+    \coordinate (upper-mid) at (rel axis cs:0.5,0.5);
+
+\nextgroupplot[
+    x diamond, time ticks,
+    title={\textsf{diamond}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-diamond-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-diamond-xla.csv}};
+    \addplot[pyro-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-diamond-pyro.csv}};
+
+\nextgroupplot[
+    x ladder, time ticks,
+    title={\textsf{ladder}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-ladder-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-ladder-xla.csv}};
+    \addplot[pyro-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-ladder-pyro.csv}};
+
+\nextgroupplot[
+    x scaling, time ticks,
+    title={\textsf{scaling}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-dicefig1-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-dicefig1-xla.csv}};
+    \addplot[pyro-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-dicefig1-pyro.csv}};
+    \addplot[memo-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-dicefig1-memo.csv}};
+
+\nextgroupplot[
+    x casino, time ticks,
+    title={\textsf{casino}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-casino-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-casino-xla.csv}};
+
+\nextgroupplot[
+    x slam, time ticks,
+    title={\textsf{slam}},
+    xticklabels={},
+]
+    \addplot[dice-perf, mark=none]
+        table [x=length, y=time, col sep=comma]
+        {\detokenize{data/markov-slam-dice.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-slam-xla.csv}};
+\nextgroupplot[
+    x cipher, time ticks,
+    height=\pgfplotheightsmall,
+    xticklabels={},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-caesar-xla.csv}};
+    \addplot[pal-perf2, mark=none]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-caesar-xla.csv}};
+
+    \coordinate (lower-mid) at (rel axis cs:0.5,0.5);
+
+\nextgroupplot[
+    x diamond,
+    ytick={1e-2,1e-1}, yminorticks=false,
+    height=\pgfplotheightsmall,
+    xticklabels={},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-diamond-xla.csv}};
+    \addplot[pal-perf2, mark=none]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-diamond-xla.csv}};
+
+\nextgroupplot[
+    x ladder,
+    ytick={1e-2,1e-1}, yminorticks=false,
+    height=\pgfplotheightsmall,
+    xticklabels={},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-ladder-xla.csv}};
+    \addplot[pal-perf2, mark=none]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-ladder-xla.csv}};
+
+\nextgroupplot[
+    x scaling,
+    ytick={1e-2,1e-1}, yminorticks=false,
+    height=\pgfplotheightsmall,
+    xticklabels={},
+    legend to name=B,
+]
+    \addplot[pal-perf1, mark=none, forget plot]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-dicefig1-xla.csv}};
+    \addplot[pal-perf2, mark=none, forget plot]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-dicefig1-xla.csv}};
+    \addlegendimage{dice-perf, mark=none}
+    \addlegendimage{pyro-perf, mark=none}
+    \addlegendimage{memo-perf, mark=none}
+    \addlegendimage{pal-perf1, mark=none}
+    \addlegendimage{pal-perf2, mark=none}
+    \addlegendentry{Dice}
+    \addlegendentry{Pyro}
+    \addlegendentry{memo}
+    \addlegendentry{\PLang/XLA}
+    \addlegendentry{\PLang/XLA\\(warm)}
+
+\nextgroupplot[
+    x casino,
+    ytick={1e-2,1e-1}, minor ytick={1},
+    height=\pgfplotheightsmall,
+    xticklabels={},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-casino-xla.csv}};
+    \addplot[pal-perf2, mark=none]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-casino-xla.csv}};
+
+\nextgroupplot[
+    x slam,
+    ytick={1e-1,1e1}, minor ytick={1,1e2},
+    height=\pgfplotheightsmall,
+    xticklabels={},
+]
+    \addplot[pal-perf2, mark=none]
+        table [x=length, y=warm, col sep=comma]
+        {\detokenize{data/markov-slam-xla.csv}};
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=cold, col sep=comma]
+        {\detokenize{data/markov-slam-xla.csv}};
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x cipher, mem ticks,
+    xlabel={\# characters},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-caesar-xla-mem.csv}};
+
+    \coordinate (mem-mid) at (rel axis cs:0.5,0.5);
+
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x diamond, mem ticks,
+    xlabel={length},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-diamond-xla-mem.csv}};
+
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x ladder, mem ticks,
+    xlabel={length},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-ladder-xla-mem.csv}};
+
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x scaling, mem ticks,
+    xlabel={length},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-dicefig1-xla-mem.csv}};
+
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x casino, mem ticks,
+    xlabel={\# rolls},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-casino-xla-mem.csv}};
+
+\nextgroupplot[
+    height=\pgfplotheightsmall,
+    x slam, mem ticks,
+    xlabel={\# readings},
+]
+    \addplot[pal-perf1, mark=none]
+        table [x=length, y=kib, col sep=comma, restrict expr to domain={\thisrow{length}}{2:1000000}]
+        {\detokenize{data/markov-slam-xla-mem.csv}};
+
+\end{groupplot}
+
+\node (BB-west) at (current bounding box.west) {};
+\node[above,rotate=90,yshift=1pt] at (upper-mid -| BB-west) {
+    \begin{minipage}{44pt}
+    \centering
+    \fontsize{6.5}{8}\selectfont
+    time\\(s)
+    \end{minipage}
+};
+\node[above,rotate=90,yshift=1pt] at (lower-mid -| BB-west) {
+    \begin{minipage}{44pt}
+    \centering
+    \fontsize{6.5}{8}\selectfont
+    time\\(s)
+    \end{minipage}
+};
+\node[above,rotate=90,yshift=1pt] at (mem-mid -| BB-west) {
+    \begin{minipage}{44pt}
+    \centering
+    \fontsize{6.5}{8}\selectfont
+    mem.\\(KB)
+    \end{minipage}
+};
+\node[xshift=0.0ex, inner sep=0pt, anchor=west] at (lower-mid -| current bounding box.east) {
+    \pgfplotslegendfromname{B}
+};
+
+\end{tikzpicture}
+
+\caption{Scaling of Dice, memo, Pyro, and \PLang on Markov models.
+Time limit: \MarkovLimit.}
+\end{figure}
+
+\let\pgfplotwidth\relax
+\let\pgfplotheight\relax
+\let\pgfplotheightsmall\relax

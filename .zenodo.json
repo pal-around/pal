@@ -1,0 +1,17 @@
+{
+  "title": "PAL: Tensorizing Probabilistic Programs for Accelerated Exact Inference",
+  "upload_type": "software",
+  "description": "<p>PAL is a probabilistic programming language embedded in Python for discrete models. It compiles a program, with its branches and loops, to array code that computes the exact distribution of the returned variables, and runs it with JAX (XLA-compiled, on CPU or GPU) or with NumPy. The release includes PAL's examples and tests, and the benchmarks of its evaluation (<code>popl/README.md</code>).</p>",
+  "creators": [
+    {"name": "Li, Jianlin"},
+    {"name": "Guo, Nick"},
+    {"name": "Wang, Zekun"},
+    {"name": "Wang, Eric"},
+    {"name": "Zhang, Yizhou"}
+  ],
+  "license": "MIT",
+  "keywords": ["probabilistic programming", "exact inference", "tensor compilation", "JAX", "XLA"],
+  "related_identifiers": [
+    {"identifier": "10.1145/3871772", "relation": "isDescribedBy", "resource_type": "publication-article", "scheme": "doi"}
+  ]
+}

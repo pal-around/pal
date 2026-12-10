@@ -1,0 +1,50 @@
+% The paper's text width, for which the figures are drawn.
+\usepackage[textwidth=5.478in,textheight=8.5in]{geometry}
+\usepackage{float}
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+\usepackage{xspace}
+\usepackage{verbatim}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage[export]{adjustbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=box,
+    axis line style={-,black},
+    label style={font=\fontsize{8}{8}\selectfont},
+    tick label style={font=\tiny\color{black}},
+    xtick pos=left,
+    ytick pos=left,
+    enlarge x limits={.05},
+    title style={font=\fontsize{8}{8}\selectfont},
+    legend style={font=\fontsize{7}{7}\selectfont,nodes={scale=1.0,},draw=none,},
+    legend cell align={left},
+    legend image post style={scale=0.5},
+  },
+  every axis plot/.append style={
+    every mark/.append style={mark size=1.5pt},
+    semithick,
+  },
+}
+
+\definecolor{pyro-perf}{HTML}{F8C700}
+\definecolor{dice-perf}{HTML}{D63D67}
+\definecolor{bayestensor-perf}{HTML}{6CD400}
+\definecolor{memo-perf}{HTML}{FCACE7}
+\definecolor{pal-perf}{HTML}{000000}  % PAL/NumPy
+\definecolor{pal-perf1}{HTML}{5BBCD6} % PAL/XLA
+\definecolor{pal-perf2}{HTML}{C6E9FF} % PAL/XLA, warm
+\definecolor{pal-gpu}{HTML}{1F6E8C}   % PAL/XLA on the GPU, beside the CPU
+\definecolor{prob-tensor}{HTML}{AAAAAA}
+
+\newcommand{\PLang}{\textsc{Pal}\xspace}
+\newcommand{\TO}{t.o.\xspace}
+\newcommand{\OOM}{o.o.m.\xspace}
+\newcommand{\DIM}{--\xspace}

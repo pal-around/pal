@@ -1,0 +1,60 @@
+--- a/bin/dice.ml
++++ b2/bin/dice.ml
+@@ -56,6 +56,18 @@
+     | v::vs -> print_pretty v ^ ", " ^ format_elems vs in
+     "[" ^ format_elems values ^ "]"
+ 
++(** With -time-phases, the start of the phase being timed; [report_phase] prints the wall
++    time since then to stderr and starts the next phase. *)
++let phase_start : Time_ns.t option ref = ref None
++
++let report_phase name =
++  match !phase_start with
++  | None -> ()
++  | Some t0 ->
++    let now = Time_ns.now () in
++    eprintf "POPL-DICE %s: %.9f\n%!" name (Time_ns.Span.to_sec (Time_ns.diff now t0));
++    phase_start := Some now
++
+ let parse_and_print ~print_parsed ~print_internal ~print_size ~skip_table
+     ~inline_functions ~sample_amount ~show_recursive_calls
+     ~flip_lifting ~branch_elimination ~determinism ~print_state_bdd
+@@ -83,16 +95,22 @@
+   | None ->
+     let compiled = Compiler.compile_program internal ~eager_eval in
+     let zbdd = compiled.body.z in
++    if skip_table then report_phase "compile";
+     let res = if skip_table then res else res @
+-       (let z = Wmc.wmc ~wmc_type compiled.ctx.man zbdd compiled.ctx.weights in
+-       let table = VarState.get_table cfg compiled.ctx.man compiled.body.state t in
+-       let probs = List.map table ~f:(fun (label, bdd) ->
+-          if (Bignum.(z = zero) && (wmc_type = 1 || wmc_type = 2)) || Bignum.((den z) = zero) then (label, Bignum.zero) else 
+-             let numer = (Wmc.wmc ~wmc_type compiled.ctx.man (Bdd.bdd_and compiled.ctx.man bdd zbdd) compiled.ctx.weights) in
+-             let div_res = if wmc_type = 1 || wmc_type = 2 then Bignum.(numer / z) else LogProbability.rat_div_and_conv numer z in 
++       (* Every BDD first, the query's included (each value's indicator, conjoined with the
++          evidence): they do not depend on the weights, so they count as compilation. *)
++       (let table = VarState.get_table cfg compiled.ctx.man compiled.body.state t in
++       let conjs = List.map table ~f:(fun (label, bdd) -> (label, Bdd.bdd_and compiled.ctx.man bdd zbdd)) in
++       report_phase "compile";
++       let z = Wmc.wmc ~wmc_type compiled.ctx.man zbdd compiled.ctx.weights in
++       let probs = List.map conjs ~f:(fun (label, conj) ->
++          if (Bignum.(z = zero) && (wmc_type = 1 || wmc_type = 2)) || Bignum.((den z) = zero) then (label, Bignum.zero) else
++             let numer = (Wmc.wmc ~wmc_type compiled.ctx.man conj compiled.ctx.weights) in
++             let div_res = if wmc_type = 1 || wmc_type = 2 then Bignum.(numer / z) else LogProbability.rat_div_and_conv numer z in
+              (label, div_res)) in
+        let l = [["Value"; "Probability"]] @
+          List.map probs ~f:(fun (typ, prob) -> [print_pretty typ; Bignum.to_string_hum prob]) in
++       report_phase "inference";
+        [TableRes("Joint Distribution", l)]
+       ) in
+     let res = if show_recursive_calls then res @ [StringRes("Number of recursive calls",
+@@ -185,7 +203,9 @@
+      and wmc_type = flag "-wmc-type" (optional_with_default 0 int) ~doc:" choose computation type (0: log based [default], 1: rational based, 2: float based)"
+      (* and print_marginals = flag "-show-marginals" no_arg ~doc:" print the marginal probabilities of a tuple in depth-first order" *)
+      and json = flag "-json" no_arg ~doc:" print output as JSON"
++     and time_phases = flag "-time-phases" no_arg ~doc:" print to stderr the wall time of compilation (reading the file through building every BDD, the query's included) and of inference (weighted model counting)"
+      in fun () ->
++       if time_phases then phase_start := Some (Time_ns.now ());
+        let inx = In_channel.create fname in
+        let lexbuf = Lexing.from_channel inx in
+        lexbuf.lex_curr_p <- { lexbuf.lex_curr_p with pos_fname = fname };

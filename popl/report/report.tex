@@ -1,0 +1,30 @@
+\documentclass[10pt]{article}
+\input{preamble}
+\input{limits}
+\begin{document}
+\begin{center}\Large The evaluation of \PLang, reproduced\end{center}
+
+\section*{Markov models (the paper's Figure 11)}
+\input{markov}
+
+\section*{Bayesian networks (Table 1)}
+\input{table1}
+\clearpage
+
+\section*{Network reliability (Figure 12)}
+\input{grid}
+
+\section*{Tuning random generators (Section 11.2)}
+\input{natlist}
+\clearpage
+
+\section*{Microbenchmarking BayesTensor (Section 11.2 and Appendix C)}
+\input{micro}
+
+\section*{\textsf{slam} on the CPU and the GPU (Appendix D)}
+\input{slam}
+\clearpage
+
+\section*{Environment}
+\IfFileExists{../environment.txt}{\verbatiminput{../environment.txt}}{Not recorded.}
+\end{document}

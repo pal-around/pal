@@ -1,0 +1,81 @@
+\begin{figure}
+\centering
+\tikzset{
+    bt compile/.style={bayestensor-perf, densely dashed, mark=none},
+    bt infer/.style={bayestensor-perf, mark=none},
+    pal compile/.style={pal-perf, densely dashed, mark=none},
+    pal infer/.style={pal-perf, mark=none},
+    bt size/.style={bayestensor-perf, mark=none},
+    pal size/.style={pal-perf, mark=none},
+}
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=3 by 2,
+        horizontal sep=10pt,
+        vertical sep=12pt,
+        xticklabels at=edge bottom,
+        yticklabels at=edge left,
+    },
+    width=0.38\textwidth,
+    height=110pt,
+    xmode=log,
+    ymode=log,
+    unbounded coords=jump,
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    title style={font=\footnotesize, yshift=-1ex, text depth=0.25ex},
+    x n/.style={log basis x=2, xmin=2, xmax=2048, xtick={2,16,128,1024}, xminorticks=false},
+    x d/.style={xmin=2, xmax=21, xtick={2,4,8,16}, log ticks with fixed point,
+                minor xtick={3,5,6,7,9,10,11,12,13,14,15,17,18,19,20,21}},
+    time/.style={ymin=1e-5, ymax=1e3, ytick={1e-4,1e-2,1,1e2}},
+    size/.style={ymin=0.1, ymax=1e5, ytick={1e-1,1e1,1e3,1e5}},
+]
+\nextgroupplot[x n, time, title={value expansion}, ylabel={time (s)},
+    legend to name=micro-legend, legend columns=4,
+    legend style={font=\footnotesize, draw=none, column sep=6pt}]
+    \addplot[bt compile, forget plot] table [x=size, y=btcompile, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+    \addplot[bt infer, forget plot] table [x=size, y=btinfer, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+    \addplot[pal compile, forget plot] table [x=size, y=palcompile, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+    \addplot[pal infer, forget plot] table [x=size, y=palinfer, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+    \addlegendimage{bt compile}
+    \addlegendimage{bt infer}
+    \addlegendimage{pal compile}
+    \addlegendimage{pal infer}
+    \addlegendentry{BayesTensor, compile}
+    \addlegendentry{BayesTensor, inference}
+    \addlegendentry{\PLang/NumPy, compile}
+    \addlegendentry{\PLang/NumPy, inference}
+
+\nextgroupplot[x d, time, title={unbalanced chain}]
+    \addplot[bt compile] table [x=size, y=btcompile, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+    \addplot[bt infer] table [x=size, y=btinfer, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+    \addplot[pal compile] table [x=size, y=palcompile, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+    \addplot[pal infer] table [x=size, y=palinfer, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+
+\nextgroupplot[x d, time, title={nested observation}]
+    \addplot[bt compile] table [x=size, y=btcompile, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+    \addplot[bt infer] table [x=size, y=btinfer, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+    \addplot[pal compile] table [x=size, y=palcompile, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+    \addplot[pal infer] table [x=size, y=palinfer, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+\nextgroupplot[x n, size, xlabel={$n$}, ylabel={program (KB)}]
+    \addplot[bt size] table [x=size, y=btkb, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+    \addplot[pal size] table [x=size, y=palkb, col sep=comma] {\detokenize{data/micro-value-expansion.csv}};
+
+\nextgroupplot[x d, size, xlabel={$d$}]
+    \addplot[bt size] table [x=size, y=btkb, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+    \addplot[pal size] table [x=size, y=palkb, col sep=comma] {\detokenize{data/micro-unbalanced.csv}};
+
+\nextgroupplot[x d, size, xlabel={$d$}]
+    \addplot[bt size] table [x=size, y=btkb, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+    \addplot[pal size] table [x=size, y=palkb, col sep=comma] {\detokenize{data/micro-nested-observe.csv}};
+\end{groupplot}
+\end{tikzpicture}
+
+\pgfplotslegendfromname{micro-legend}
+
+\caption{Results on the microbenchmarks. Compilation time is measured after a warm-up on an unrelated program
+(for BayesTensor, it includes the compiler and Python's parse of the source it emits).
+Inference time is the compiled program's first run.
+The plots in the second row show the compiled program's size against the input size.}
+\end{figure}
